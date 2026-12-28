@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <title>Nilufar uchun lotus</title>
-<meta name="claude:search" content="Nilufarga atalgan sahifa: tungi suv ustida so‘zlardan yig‘ilgan pushti lotus. Gulga tegilganda u ochiladi va suv gulining turli tillardagi nomlari chiqadi. Interactive 3D neon lotus page, animated flower greeting card in Uzbek.">
+<meta name="claude:search" content="Nilufarga atalgan sahifa: tungi suv ustida so‘zlardan yig‘ilgan pushti lotus. Gulga tegilganda u ochiladi va suv gulining turli tillardagi nomlari va uzr so‘rash yozuvi chiqadi. Interactive 3D neon lotus page, animated flower apology card in Uzbek.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@400;600&display=swap">
 <style>
@@ -26,13 +26,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Tungi suv ustida so‘zlardan yig‘ilgan pushti lotus"></canvas>
 <header><h1>Nilufar</h1><p id="say" aria-live="polite">Bu gul sen uchun</p><p id="lang"></p></header>
-<footer><p id="end" class="off">Isming suv guli degani, har tilda chiroyli yangraydi.</p><button id="go">Gulni ochish</button></footer>
+<footer><p id="end" class="off">Seni xafa qilganim uchun chin dildan uzr so‘rayman. Bu gul sen uchun ochildi.</p><button id="go">Gulni ochish</button></footer>
 <script>
 {
 // ---- Matnlar: shu yerda o'zgartiriladi ----
-const LINES=[["Nilufar","O‘zbekcha"],["수련","Koreyscha: suryon"],["نيلوفر","Arabcha: niylufar"],["नीलोफ़र","Hindcha: nilofar"],["Nénuphar","Fransuzcha: nenyufar"]];
-const LAST="Bu gul sen uchun ochildi";
-const WORDS=["Nilufar","lotus","수련","نيلوفر","nénuphar","water lily","नीलोफ़र","睡蓮","кувшинка","nilüfer","loto","suv guli","ninfea","Seerose","nenúfar","νούφαρο"];
+const LINES=[["Nilufar","O‘zbekcha"],["수련","Koreyscha: suryon"],["نيلوفر","Arabcha: niylufar"],["नीलोफ़र","Hindcha: nilofar"],["Nénuphar","Fransuzcha: nenyufar"],["Uzr, Nilufar","",3.6],["Seni xafa qilib qo‘ydim","",3.8]]; // oxirgi son: necha soniya turadi
+const LAST="Meni kechir, Nilufar";
+const WORDS=["Nilufar","lotus","수련","نيلوفر","nénuphar","water lily","नीलोफ़र","睡蓮","кувшинка","nilüfer","uzr","suv guli","kechir meni","uzr so‘rayman","kechir","νούφαρο"];
 
 const $=i=>document.getElementById(i),cv=$('c'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const gl=cv.getContext('webgl2',{alpha:false,antialias:true});
@@ -46,8 +46,8 @@ function show(a,b){$('say').classList.add('off');$('lang').classList.add('off');
 function play(){timers.forEach(clearTimeout);timers=[];started=1;t0=clock;bloom=still?1:0;pulse=0;
   $('go').classList.add('off');$('end').classList.add('off');show('','');
   const s=still?1:5.5;
-  LINES.forEach((l,i)=>later(()=>{show(...l);pulse=0},s+i*3.4));
-  later(()=>{show(LAST,'');pulse=0;$('end').classList.remove('off');$('go').textContent='Yana ochish';$('go').classList.remove('off')},s+LINES.length*3.4)}
+  let at=s;LINES.forEach(l=>{later(()=>{show(l[0],l[1]);pulse=0},at);at+=l[2]||2.5});
+  later(()=>{show(LAST,'');pulse=0;$('end').classList.remove('off');$('go').textContent='Yana ochish';$('go').classList.remove('off')},at)}
 $('go').onclick=play;
 
 if(gl){
